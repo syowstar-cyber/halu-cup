@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#7a1a1a">
+<title>第21回 四麻Halu杯 結果</title>
+<!-- 2026-12-20 に、第21回 四麻Halu杯（2026-12-19・普段の回のキット）の結果を固定の表にした（主催「これまでの大会結果のページに差し替えて」）。もとは mahjong の kai/ のトップで、
+     受け口の点数から計算して出している。次の回をそこで開くと見えなくなるため、キットのトップ（kai/index.html 1139fe8）が描いた結果の欄を、名前を番号にしてそのまま写した（公開中のページと同じ）。
+     名前だけ普段の回の受け口の名簿から読む（?kai=halu-2026-12-19。受け口でその回を消すと P番号になる） -->
+<meta property="og:title" content="第21回 四麻Halu杯 結果">
+<meta property="og:description" content="2026年12月19日（土）・麻雀ZOO 博多店。優勝・最終順位・トータルの順位・予選の成績・卓ごとの結果">
+<style>
+:root{--bg:#f7f7f5;--fg:#1c1c1c;--muted:#4f4f4f;--line:#d6d6d2;--accent:#7a1a1a;--accent-fg:#fff;--card:#fff;--card2:#f1f1ee;--soft:#faf3e3;--focus:#1a56db;--ng:#b00020}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",sans-serif;font-size:17px;line-height:1.7;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+.wrap{max-width:760px;margin:0 auto;padding:12px 16px 84px}
+header{border-bottom:3px solid var(--accent);margin-bottom:14px;padding-bottom:8px}
+header h1{font-size:1.3rem;margin:0}
+header .sub{color:var(--muted);font-size:.9rem}
+/* 過去成績（トップ）へ戻るボタン。見出しの上に置く */
+.back{display:inline-block;margin:0 0 6px;padding:8px 14px;border:2px solid var(--accent);border-radius:999px;text-decoration:none;font-weight:700;font-size:.95rem;line-height:1.4}
+h3{font-size:1.02rem;margin:18px 0 6px;border-left:5px solid var(--accent);padding-left:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:10px 0}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.95rem;background:var(--card);table-layout:fixed}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+th{background:#ececE8;font-weight:700}
+th:first-child,td:first-child{width:3.6em}
+tr:nth-child(even) td{background:var(--card2)}
+td.neg{color:var(--ng)}
+.small{color:var(--muted);font-size:.9rem}
+.warn{color:var(--ng);font-weight:700}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+/* たたむ箱。見出しは、箱の上下と左右の余白まで押せる */
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;margin:-8px -12px;padding:8px 12px}
+details[open]>summary{margin-bottom:0}
+/* 結果（優勝の帯と最終順位） */
+.result{border:2px solid var(--accent);background:var(--soft)}
+.result .lab{font-size:.95rem;font-weight:700;color:var(--muted)}
+.result .win{font-size:1.6rem;font-weight:700;color:var(--accent);line-height:1.4;margin:2px 0}
+.result h3{margin-top:14px}
+/* 最終順位の表。決め方ごとに見出しの行で区切り、右の列はその決め方の成績だけ（右に寄せる） */
+table.rk th,table.rk td{width:auto}
+table.rk col.c1{width:3.6em}
+table.rk col.c3{width:6.5em}
+table.rk tr.grp th{font-size:.9rem}
+table.rk td.v{text-align:right;white-space:nowrap}
+/* トータルの順位の表は、順位の列を細く、トータルの列を広く */
+#tbox th:first-child,#tbox td:first-child{width:3em}
+#tbox th:nth-child(3),#tbox td:nth-child(3){width:48%}
+/* 予選の成績。横に動かしても名前の列は左に残す。半荘の欄は、上に着順・下にポイント */
+table.pre{table-layout:auto;width:auto;min-width:100%}
+table.pre th,table.pre td{width:auto;white-space:nowrap;text-align:right}
+table.pre th:first-child,table.pre td:first-child{text-align:left}
+table.pre .nm{text-align:left;position:sticky;left:0;z-index:1;background:var(--card);box-shadow:inset -1px 0 0 var(--line)}
+table.pre th.nm{background:#ececE8;z-index:2}
+table.pre tr:nth-child(even) td.nm{background:var(--card2)}
+table.pre td.sum{font-weight:700}
+table.pre td.gm{line-height:1.3}
+table.pre td.gm b,table.pre td.gm span{display:block}
+table.pre td.gm b.c1{color:var(--accent)}
+table.pre td.gm span{font-size:.85rem}
+table.pre td.gm span.neg{color:var(--ng)}
+/* 卓ごとの結果。名前の列を広く、数の列は右に寄せる */
+table.tres th,table.tres td{width:auto}
+table.tres .s{width:2.6em}
+table.tres .r{width:3.4em}
+table.tres .n{width:5.2em;text-align:right}
+.top{position:fixed;right:12px;bottom:12px;background:var(--accent);color:var(--accent-fg);border-radius:50%;width:48px;height:48px;font-size:1.3rem;font-weight:bold;display:none;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)}.top.on{display:flex}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="../"><span aria-hidden="true">←</span> 過去成績へ戻る</a>
+    <h1>第21回 四麻Halu杯 結果</h1>
+    <div class="sub">2026年12月19日（土）・麻雀ZOO 博多店<br>4麻・予選6半荘・決勝2半荘</div>
+  </header>
+
+<div class="card result">
+<div class="lab">結果（確定）</div><div class="win">🏆 優勝　<span data-p="P8">P8</span></div><div class="small">決勝2半荘の合計 +37.8</div>
+<h3>最終順位</h3>
+<div class="tw"><table class="rk"><colgroup><col class="c1"><col><col class="c3"></colgroup><tbody><tr class="grp"><th colspan="3">決勝（2半荘の合計）</th></tr>
+<tr><td>1位</td><td><span data-p="P8">P8</span></td><td class="v">+37.8</td></tr>
+<tr><td>2位</td><td><span data-p="P13">P13</span></td><td class="v">+11.2</td></tr>
+<tr><td>3位</td><td><span data-p="P10">P10</span></td><td class="v neg">−11.9</td></tr>
+<tr><td>4位</td><td><span data-p="P18">P18</span></td><td class="v neg">−37.1</td></tr>
+</tbody><tbody><tr class="grp"><th colspan="3">順位決定戦 5〜8位（点棒）</th></tr>
+<tr><td>5位</td><td><span data-p="P12">P12</span></td><td class="v">45,200点</td></tr>
+<tr><td>6位</td><td><span data-p="P6">P6</span></td><td class="v">24,600点</td></tr>
+<tr><td>7位</td><td><span data-p="P7">P7</span></td><td class="v">16,200点</td></tr>
+<tr><td>8位</td><td><span data-p="P3">P3</span></td><td class="v">14,000点</td></tr>
+</tbody><tbody><tr class="grp"><th colspan="3">順位決定戦 9〜12位（点棒）</th></tr>
+<tr><td>9位</td><td><span data-p="P17">P17</span></td><td class="v">63,500点</td></tr>
+<tr><td>10位</td><td><span data-p="P5">P5</span></td><td class="v">28,800点</td></tr>
+<tr><td>11位</td><td><span data-p="P19">P19</span></td><td class="v">25,300点</td></tr>
+<tr><td>12位</td><td><span data-p="P1">P1</span></td><td class="v">-17,600点</td></tr>
+</tbody><tbody><tr class="grp"><th colspan="3">順位決定戦 13〜16位（点棒）</th></tr>
+<tr><td>13位</td><td><span data-p="P15">P15</span></td><td class="v">42,800点</td></tr>
+<tr><td>14位</td><td><span data-p="P2">P2</span></td><td class="v">33,000点</td></tr>
+<tr><td>15位</td><td><span data-p="P4">P4</span></td><td class="v">20,100点</td></tr>
+<tr><td>16位</td><td><span data-p="P11">P11</span></td><td class="v">4,100点</td></tr>
+</tbody><tbody><tr class="grp"><th colspan="3">順位決定戦 17〜20位（点棒）</th></tr>
+<tr><td>17位</td><td><span data-p="P16">P16</span></td><td class="v">51,300点</td></tr>
+<tr><td>18位</td><td><span data-p="P14">P14</span></td><td class="v">49,100点</td></tr>
+<tr><td>19位</td><td><span data-p="P9">P9</span></td><td class="v">20,900点</td></tr>
+<tr><td>20位</td><td><span data-p="P20">P20</span></td><td class="v">-21,300点</td></tr>
+</tbody></table></div>
+<p class="small" style="margin:6px 0 0">決勝の合計が同じ人と、順位決定戦で点棒が同じ人は、予選の順位が上の人を上にしています。</p>
+</div>
+
+<details><summary>トータルの順位（参考）</summary><div id="tbox">
+<div class="tw"><table><thead><tr><th>順位</th><th>名前</th><th>トータル</th></tr>
+</thead><tbody><tr><td>1位</td><td><span data-p="P13">P13</span></td><td><b>+190.2</b><div class="small">予選 +148.6<br>決勝1半荘目 +41.6</div></td></tr>
+<tr><td>2位</td><td><span data-p="P8">P8</span></td><td><b>+158.3</b><div class="small">予選 +167.7<br>決勝1半荘目 −9.4</div></td></tr>
+<tr><td>3位</td><td><span data-p="P10">P10</span></td><td><b>+148.9</b><div class="small">予選 +145.8<br>決勝1半荘目 +3.1</div></td></tr>
+<tr><td>4位</td><td><span data-p="P18">P18</span></td><td><b>+108.7</b><div class="small">予選 +144.0<br>決勝1半荘目 −35.3</div></td></tr>
+<tr><td>5位</td><td><span data-p="P12">P12</span></td><td><b>+93.1</b><div class="small">予選 +42.9<br>順位決定戦 +50.2</div></td></tr>
+<tr><td>6位</td><td><span data-p="P17">P17</span></td><td><b>+62.6</b><div class="small">予選 −5.9<br>順位決定戦 +68.5</div></td></tr>
+<tr><td>7位</td><td><span data-p="P3">P3</span></td><td><b>+55.6</b><div class="small">予選 +86.6<br>順位決定戦 −31.0</div></td></tr>
+<tr><td>8位</td><td><span data-p="P6">P6</span></td><td><b>+38.8</b><div class="small">予選 +39.2<br>順位決定戦 −0.4</div></td></tr>
+<tr><td>9位</td><td><span data-p="P5">P5</span></td><td><b>+29.6</b><div class="small">予選 +25.8<br>順位決定戦 +3.8</div></td></tr>
+<tr><td>10位</td><td><span data-p="P7">P7</span></td><td><b>+13.5</b><div class="small">予選 +32.3<br>順位決定戦 −18.8</div></td></tr>
+<tr><td>11位</td><td><span data-p="P19">P19</span></td><td><b>−21.0</b><div class="small">予選 −11.3<br>順位決定戦 −9.7</div></td></tr>
+<tr><td>12位</td><td><span data-p="P2">P2</span></td><td><b>−23.2</b><div class="small">予選 −31.2<br>順位決定戦 +8.0</div></td></tr>
+<tr><td>13位</td><td><span data-p="P15">P15</span></td><td><b>−24.3</b><div class="small">予選 −72.1<br>順位決定戦 +47.8</div></td></tr>
+<tr><td>14位</td><td><span data-p="P4">P4</span></td><td><b>−74.2</b><div class="small">予選 −59.3<br>順位決定戦 −14.9</div></td></tr>
+<tr><td>15位</td><td><span data-p="P1">P1</span></td><td><b>−74.4</b><div class="small">予選 −11.8<br>順位決定戦 −62.6</div></td></tr>
+<tr><td>16位</td><td><span data-p="P14">P14</span></td><td><b>−92.4</b><div class="small">予選 −116.5<br>順位決定戦 +24.1</div></td></tr>
+<tr><td>17位</td><td><span data-p="P9">P9</span></td><td><b>−123.2</b><div class="small">予選 −109.1<br>順位決定戦 −14.1</div></td></tr>
+<tr><td>18位</td><td><span data-p="P11">P11</span></td><td><b>−137.9</b><div class="small">予選 −97.0<br>順位決定戦 −40.9</div></td></tr>
+<tr><td>19位</td><td><span data-p="P16">P16</span></td><td><b>−154.0</b><div class="small">予選 −210.3<br>順位決定戦 +56.3</div></td></tr>
+<tr><td>20位</td><td><span data-p="P20">P20</span></td><td><b>−174.7</b><div class="small">予選 −108.4<br>順位決定戦 −66.3</div></td></tr>
+</tbody></table></div>
+<p class="small" style="margin:6px 0 0">予選と、決勝1半荘目・順位決定戦のポイントを足した順位です。決勝2半荘目は決勝の人だけが打つため、入れていません。最終順位とは別の、参考の順位です。</p>
+</div></details>
+
+<details><summary>予選の成績（半荘ごとの着順とpt）</summary>
+<div class="tw"><table class="pre"><thead><tr><th>順位</th><th class="nm">名前</th><th>合計</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+</thead><tbody><tr><td>1位</td><td class="nm"><span data-p="P8">P8</span></td><td class="sum">+167.7</td><td class="gm"><b class="c1">1着</b><span>+72.9</span></td><td class="gm"><b class="c1">1着</b><span>+54.8</span></td><td class="gm"><b>4着</b><span class="neg">−32.1</span></td><td class="gm"><b class="c1">1着</b><span>+69.8</span></td><td class="gm"><b class="c1">1着</b><span>+34.6</span></td><td class="gm"><b>4着</b><span class="neg">−32.3</span></td></tr>
+<tr><td>2位</td><td class="nm"><span data-p="P13">P13</span></td><td class="sum">+148.6</td><td class="gm"><b>2着</b><span>+8.7</span></td><td class="gm"><b>2着</b><span class="neg">−2.0</span></td><td class="gm"><b class="c1">1着</b><span>+49.2</span></td><td class="gm"><b class="c1">1着</b><span>+44.9</span></td><td class="gm"><b>2着</b><span>+10.7</span></td><td class="gm"><b class="c1">1着</b><span>+37.1</span></td></tr>
+<tr><td>3位</td><td class="nm"><span data-p="P10">P10</span></td><td class="sum">+145.8</td><td class="gm"><b class="c1">1着</b><span>+41.7</span></td><td class="gm"><b class="c1">1着</b><span>+72.9</span></td><td class="gm"><b>2着</b><span>+5.3</span></td><td class="gm"><b>2着</b><span>+16.7</span></td><td class="gm"><b>2着</b><span>+8.2</span></td><td class="gm"><b>2着</b><span>+1.0</span></td></tr>
+<tr><td>4位</td><td class="nm"><span data-p="P18">P18</span></td><td class="sum">+144.0</td><td class="gm"><b class="c1">1着</b><span>+51.8</span></td><td class="gm"><b>4着</b><span class="neg">−31.9</span></td><td class="gm"><b class="c1">1着</b><span>+44.9</span></td><td class="gm"><b class="c1">1着</b><span>+50.9</span></td><td class="gm"><b class="c1">1着</b><span>+57.5</span></td><td class="gm"><b>4着</b><span class="neg">−29.2</span></td></tr>
+<tr><td>5位</td><td class="nm"><span data-p="P3">P3</span></td><td class="sum">+86.6</td><td class="gm"><b>2着</b><span>+10.6</span></td><td class="gm"><b>2着</b><span>+5.3</span></td><td class="gm"><b class="c1">1着</b><span>+37.4</span></td><td class="gm"><b>3着</b><span class="neg">−18.2</span></td><td class="gm"><b>3着</b><span class="neg">−7.6</span></td><td class="gm"><b class="c1">1着</b><span>+59.1</span></td></tr>
+<tr><td>6位</td><td class="nm"><span data-p="P12">P12</span></td><td class="sum">+42.9</td><td class="gm"><b>2着</b><span>+15.4</span></td><td class="gm"><b>4着</b><span class="neg">−46.2</span></td><td class="gm"><b>3着</b><span class="neg">−16.4</span></td><td class="gm"><b>3着</b><span class="neg">−6.4</span></td><td class="gm"><b>2着</b><span>+1.8</span></td><td class="gm"><b class="c1">1着</b><span>+94.7</span></td></tr>
+<tr><td>7位</td><td class="nm"><span data-p="P6">P6</span></td><td class="sum">+39.2</td><td class="gm"><b class="c1">1着</b><span>+36.5</span></td><td class="gm"><b class="c1">1着</b><span>+47.2</span></td><td class="gm"><b>3着</b><span class="neg">−15.3</span></td><td class="gm"><b>2着</b><span>+11.0</span></td><td class="gm"><b>3着</b><span class="neg">−2.2</span></td><td class="gm"><b>4着</b><span class="neg">−38.0</span></td></tr>
+<tr><td>8位</td><td class="nm"><span data-p="P7">P7</span></td><td class="sum">+32.3</td><td class="gm"><b class="c1">1着</b><span>+47.0</span></td><td class="gm"><b>3着</b><span class="neg">−20.0</span></td><td class="gm"><b>4着</b><span class="neg">−38.1</span></td><td class="gm"><b class="c1">1着</b><span>+78.1</span></td><td class="gm"><b>3着</b><span class="neg">−13.5</span></td><td class="gm"><b>3着</b><span class="neg">−21.2</span></td></tr>
+<tr><td>9位</td><td class="nm"><span data-p="P5">P5</span></td><td class="sum">+25.8</td><td class="gm"><b>2着</b><span>+2.4</span></td><td class="gm"><b class="c1">1着</b><span>+51.7</span></td><td class="gm"><b>2着</b><span class="neg">−0.6</span></td><td class="gm"><b>3着</b><span class="neg">−31.4</span></td><td class="gm"><b>4着</b><span class="neg">−42.7</span></td><td class="gm"><b class="c1">1着</b><span>+46.4</span></td></tr>
+<tr><td>10位</td><td class="nm"><span data-p="P17">P17</span></td><td class="sum neg">−5.9</td><td class="gm"><b>2着</b><span>+4.9</span></td><td class="gm"><b>3着</b><span class="neg">−18.1</span></td><td class="gm"><b>3着</b><span class="neg">−10.2</span></td><td class="gm"><b>4着</b><span class="neg">−29.7</span></td><td class="gm"><b>3着</b><span class="neg">−11.9</span></td><td class="gm"><b class="c1">1着</b><span>+59.1</span></td></tr>
+<tr><td>11位</td><td class="nm"><span data-p="P19">P19</span></td><td class="sum neg">−11.3</td><td class="gm"><b>3着</b><span class="neg">−20.0</span></td><td class="gm"><b>2着</b><span>+3.5</span></td><td class="gm"><b>2着</b><span>+7.6</span></td><td class="gm"><b>4着</b><span class="neg">−58.5</span></td><td class="gm"><b class="c1">1着</b><span>+52.8</span></td><td class="gm"><b>2着</b><span>+3.3</span></td></tr>
+<tr><td>12位</td><td class="nm"><span data-p="P1">P1</span></td><td class="sum neg">−11.8</td><td class="gm"><b>4着</b><span class="neg">−50.4</span></td><td class="gm"><b>4着</b><span class="neg">−34.7</span></td><td class="gm"><b class="c1">1着</b><span>+48.2</span></td><td class="gm"><b class="c1">1着</b><span>+60.1</span></td><td class="gm"><b>2着</b><span>+8.5</span></td><td class="gm"><b>4着</b><span class="neg">−43.5</span></td></tr>
+<tr><td>13位</td><td class="nm"><span data-p="P2">P2</span></td><td class="sum neg">−31.2</td><td class="gm"><b>3着</b><span class="neg">−16.8</span></td><td class="gm"><b>4着</b><span class="neg">−75.5</span></td><td class="gm"><b class="c1">1着</b><span>+39.6</span></td><td class="gm"><b>3着</b><span class="neg">−30.6</span></td><td class="gm"><b class="c1">1着</b><span>+51.4</span></td><td class="gm"><b>2着</b><span>+0.7</span></td></tr>
+<tr><td>14位</td><td class="nm"><span data-p="P4">P4</span></td><td class="sum neg">−59.3</td><td class="gm"><b>4着</b><span class="neg">−24.8</span></td><td class="gm"><b>3着</b><span class="neg">−10.7</span></td><td class="gm"><b>2着</b><span>+9.2</span></td><td class="gm"><b>2着</b><span>+6.6</span></td><td class="gm"><b>4着</b><span class="neg">−45.2</span></td><td class="gm"><b>2着</b><span>+5.6</span></td></tr>
+<tr><td>15位</td><td class="nm"><span data-p="P15">P15</span></td><td class="sum neg">−72.1</td><td class="gm"><b>3着</b><span class="neg">−13.8</span></td><td class="gm"><b class="c1">1着</b><span>+46.0</span></td><td class="gm"><b>2着</b><span>+2.5</span></td><td class="gm"><b>4着</b><span class="neg">−45.4</span></td><td class="gm"><b>4着</b><span class="neg">−54.5</span></td><td class="gm"><b>2着</b><span class="neg">−6.9</span></td></tr>
+<tr><td>16位</td><td class="nm"><span data-p="P11">P11</span></td><td class="sum neg">−97.0</td><td class="gm"><b>3着</b><span class="neg">−31.4</span></td><td class="gm"><b>4着</b><span class="neg">−38.8</span></td><td class="gm"><b>3着</b><span class="neg">−12.8</span></td><td class="gm"><b>2着</b><span>+4.6</span></td><td class="gm"><b>2着</b><span>+3.5</span></td><td class="gm"><b>3着</b><span class="neg">−22.1</span></td></tr>
+<tr><td>17位</td><td class="nm"><span data-p="P20">P20</span></td><td class="sum neg">−108.4</td><td class="gm"><b>4着</b><span class="neg">−32.3</span></td><td class="gm"><b>2着</b><span>+0.2</span></td><td class="gm"><b>4着</b><span class="neg">−38.6</span></td><td class="gm"><b>4着</b><span class="neg">−30.9</span></td><td class="gm"><b class="c1">1着</b><span>+42.5</span></td><td class="gm"><b>4着</b><span class="neg">−49.3</span></td></tr>
+<tr><td>18位</td><td class="nm"><span data-p="P9">P9</span></td><td class="sum neg">−109.1</td><td class="gm"><b>3着</b><span class="neg">−14.1</span></td><td class="gm"><b>2着</b><span>+8.7</span></td><td class="gm"><b>4着</b><span class="neg">−37.6</span></td><td class="gm"><b>2着</b><span class="neg">−3.0</span></td><td class="gm"><b>4着</b><span class="neg">−24.6</span></td><td class="gm"><b>3着</b><span class="neg">−38.5</span></td></tr>
+<tr><td>19位</td><td class="nm"><span data-p="P14">P14</span></td><td class="sum neg">−116.5</td><td class="gm"><b>4着</b><span class="neg">−38.1</span></td><td class="gm"><b>3着</b><span class="neg">−6.3</span></td><td class="gm"><b>3着</b><span class="neg">−18.2</span></td><td class="gm"><b>3着</b><span class="neg">−18.6</span></td><td class="gm"><b>3着</b><span class="neg">−20.5</span></td><td class="gm"><b>3着</b><span class="neg">−14.8</span></td></tr>
+<tr><td>20位</td><td class="nm"><span data-p="P16">P16</span></td><td class="sum neg">−210.3</td><td class="gm"><b>4着</b><span class="neg">−50.2</span></td><td class="gm"><b>3着</b><span class="neg">−6.1</span></td><td class="gm"><b>4着</b><span class="neg">−24.0</span></td><td class="gm"><b>4着</b><span class="neg">−70.0</span></td><td class="gm"><b>4着</b><span class="neg">−48.8</span></td><td class="gm"><b>3着</b><span class="neg">−11.2</span></td></tr>
+</tbody></table></div>
+<p class="small" style="margin:6px 0 0">合計ポイントの順です。1〜6 は半荘ごとの着順（その卓で何着か）とポイントです。</p>
+</details>
+
+<details><summary>卓ごとの結果（予選6半荘・決勝2半荘）</summary><div id="rounds">
+<h3>予選 1半荘目</h3>
+<div class="small">1卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P13">P13</span></td><td class="n">33,700</td><td class="r">2位</td><td class="n">+8.7</td></tr>
+<tr><td><span data-p="P16">P16</span></td><td class="n neg">-5,200</td><td class="r">4位</td><td class="n neg">−50.2</td></tr>
+<tr><td><span data-p="P8">P8</span></td><td class="n">67,900</td><td class="r">1位</td><td class="n">+72.9</td></tr>
+<tr><td><span data-p="P11">P11</span></td><td class="n">3,600</td><td class="r">3位</td><td class="n neg">−31.4</td></tr>
+</tbody></table></div>
+<div class="small">2卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P10">P10</span></td><td class="n">36,700</td><td class="r">1位</td><td class="n">+41.7</td></tr>
+<tr><td><span data-p="P3">P3</span></td><td class="n">35,600</td><td class="r">2位</td><td class="n">+10.6</td></tr>
+<tr><td><span data-p="P19">P19</span></td><td class="n">15,000</td><td class="r">3位</td><td class="n neg">−20.0</td></tr>
+<tr><td><span data-p="P20">P20</span></td><td class="n">12,700</td><td class="r">4位</td><td class="n neg">−32.3</td></tr>
+</tbody></table></div>
+<div class="small">3卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P17">P17</span></td><td class="n">29,900</td><td class="r">2位</td><td class="n">+4.9</td></tr>
+<tr><td><span data-p="P15">P15</span></td><td class="n">21,200</td><td class="r">3位</td><td class="n neg">−13.8</td></tr>
+<tr><td><span data-p="P14">P14</span></td><td class="n">6,900</td><td class="r">4位</td><td class="n neg">−38.1</td></tr>
+<tr><td><span data-p="P7">P7</span></td><td class="n">42,000</td><td class="r">1位</td><td class="n">+47.0</td></tr>
+</tbody></table></div>
+<div class="small">4卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P12">P12</span></td><td class="n">40,400</td><td class="r">2位</td><td class="n">+15.4</td></tr>
+<tr><td><span data-p="P18">P18</span></td><td class="n">46,800</td><td class="r">1位</td><td class="n">+51.8</td></tr>
+<tr><td><span data-p="P1">P1</span></td><td class="n neg">-5,400</td><td class="r">4位</td><td class="n neg">−50.4</td></tr>
+<tr><td><span data-p="P2">P2</span></td><td class="n">18,200</td><td class="r">3位</td><td class="n neg">−16.8</td></tr>
+</tbody></table></div>
+<div class="small">5卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P5">P5</span></td><td class="n">27,400</td><td class="r">2位</td><td class="n">+2.4</td></tr>
+<tr><td><span data-p="P4">P4</span></td><td class="n">20,200</td><td class="r">4位</td><td class="n neg">−24.8</td></tr>
+<tr><td><span data-p="P9">P9</span></td><td class="n">20,900</td><td class="r">3位</td><td class="n neg">−14.1</td></tr>
+<tr><td><span data-p="P6">P6</span></td><td class="n">31,500</td><td class="r">1位</td><td class="n">+36.5</td></tr>
+</tbody></table></div>
+<h3>予選 2半荘目</h3>
+<div class="small">1卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P20">P20</span></td><td class="n">25,200</td><td class="r">2位</td><td class="n">+0.2</td></tr>
+<tr><td><span data-p="P5">P5</span></td><td class="n">46,700</td><td class="r">1位</td><td class="n">+51.7</td></tr>
+<tr><td><span data-p="P18">P18</span></td><td class="n">13,100</td><td class="r">4位</td><td class="n neg">−31.9</td></tr>
+<tr><td><span data-p="P7">P7</span></td><td class="n">15,000</td><td class="r">3位</td><td class="n neg">−20.0</td></tr>
+</tbody></table></div>
+<div class="small">2卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P8">P8</span></td><td class="n">49,800</td><td class="r">1位</td><td class="n">+54.8</td></tr>
+<tr><td><span data-p="P17">P17</span></td><td class="n">16,900</td><td class="r">3位</td><td class="n neg">−18.1</td></tr>
+<tr><td><span data-p="P13">P13</span></td><td class="n">23,000</td><td class="r">2位</td><td class="n neg">−2.0</td></tr>
+<tr><td><span data-p="P1">P1</span></td><td class="n">10,300</td><td class="r">4位</td><td class="n neg">−34.7</td></tr>
+</tbody></table></div>
+<div class="small">3卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P15">P15</span></td><td class="n">41,000</td><td class="r">1位</td><td class="n">+46.0</td></tr>
+<tr><td><span data-p="P19">P19</span></td><td class="n">28,500</td><td class="r">2位</td><td class="n">+3.5</td></tr>
+<tr><td><span data-p="P4">P4</span></td><td class="n">24,300</td><td class="r">3位</td><td class="n neg">−10.7</td></tr>
+<tr><td><span data-p="P11">P11</span></td><td class="n">6,200</td><td class="r">4位</td><td class="n neg">−38.8</td></tr>
+</tbody></table></div>
+<div class="small">4卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P12">P12</span></td><td class="n neg">-1,200</td><td class="r">4位</td><td class="n neg">−46.2</td></tr>
+<tr><td><span data-p="P6">P6</span></td><td class="n">42,200</td><td class="r">1位</td><td class="n">+47.2</td></tr>
+<tr><td><span data-p="P14">P14</span></td><td class="n">28,700</td><td class="r">3位</td><td class="n neg">−6.3</td></tr>
+<tr><td><span data-p="P3">P3</span></td><td class="n">30,300</td><td class="r">2位</td><td class="n">+5.3</td></tr>
+</tbody></table></div>
+<div class="small">5卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P9">P9</span></td><td class="n">33,700</td><td class="r">2位</td><td class="n">+8.7</td></tr>
+<tr><td><span data-p="P10">P10</span></td><td class="n">67,900</td><td class="r">1位</td><td class="n">+72.9</td></tr>
+<tr><td><span data-p="P2">P2</span></td><td class="n neg">-30,500</td><td class="r">4位</td><td class="n neg">−75.5</td></tr>
+<tr><td><span data-p="P16">P16</span></td><td class="n">28,900</td><td class="r">3位</td><td class="n neg">−6.1</td></tr>
+</tbody></table></div>
+<h3>予選 3半荘目</h3>
+<div class="small">1卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P1">P1</span></td><td class="n">43,200</td><td class="r">1位</td><td class="n">+48.2</td></tr>
+<tr><td><span data-p="P14">P14</span></td><td class="n">16,800</td><td class="r">3位</td><td class="n neg">−18.2</td></tr>
+<tr><td><span data-p="P9">P9</span></td><td class="n">7,400</td><td class="r">4位</td><td class="n neg">−37.6</td></tr>
+<tr><td><span data-p="P19">P19</span></td><td class="n">32,600</td><td class="r">2位</td><td class="n">+7.6</td></tr>
+</tbody></table></div>
+<div class="small">2卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P16">P16</span></td><td class="n">21,000</td><td class="r">4位</td><td class="n neg">−24.0</td></tr>
+<tr><td><span data-p="P11">P11</span></td><td class="n">22,200</td><td class="r">3位</td><td class="n neg">−12.8</td></tr>
+<tr><td><span data-p="P3">P3</span></td><td class="n">32,400</td><td class="r">1位</td><td class="n">+37.4</td></tr>
+<tr><td><span data-p="P5">P5</span></td><td class="n">24,400</td><td class="r">2位</td><td class="n neg">−0.6</td></tr>
+</tbody></table></div>
+<div class="small">3卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P7">P7</span></td><td class="n">6,900</td><td class="r">4位</td><td class="n neg">−38.1</td></tr>
+<tr><td><span data-p="P13">P13</span></td><td class="n">44,200</td><td class="r">1位</td><td class="n">+49.2</td></tr>
+<tr><td><span data-p="P12">P12</span></td><td class="n">18,600</td><td class="r">3位</td><td class="n neg">−16.4</td></tr>
+<tr><td><span data-p="P10">P10</span></td><td class="n">30,300</td><td class="r">2位</td><td class="n">+5.3</td></tr>
+</tbody></table></div>
+<div class="small">4卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P4">P4</span></td><td class="n">34,200</td><td class="r">2位</td><td class="n">+9.2</td></tr>
+<tr><td><span data-p="P20">P20</span></td><td class="n">6,400</td><td class="r">4位</td><td class="n neg">−38.6</td></tr>
+<tr><td><span data-p="P17">P17</span></td><td class="n">24,800</td><td class="r">3位</td><td class="n neg">−10.2</td></tr>
+<tr><td><span data-p="P2">P2</span></td><td class="n">34,600</td><td class="r">1位</td><td class="n">+39.6</td></tr>
+</tbody></table></div>
+<div class="small">5卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P18">P18</span></td><td class="n">39,900</td><td class="r">1位</td><td class="n">+44.9</td></tr>
+<tr><td><span data-p="P6">P6</span></td><td class="n">19,700</td><td class="r">3位</td><td class="n neg">−15.3</td></tr>
+<tr><td><span data-p="P15">P15</span></td><td class="n">27,500</td><td class="r">2位</td><td class="n">+2.5</td></tr>
+<tr><td><span data-p="P8">P8</span></td><td class="n">12,900</td><td class="r">4位</td><td class="n neg">−32.1</td></tr>
+</tbody></table></div>
+<h3>予選 4半荘目</h3>
+<div class="small">1卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P8">P8</span></td><td class="n">64,800</td><td class="r">1位</td><td class="n">+69.8</td></tr>
+<tr><td><span data-p="P12">P12</span></td><td class="n">28,600</td><td class="r">3位</td><td class="n neg">−6.4</td></tr>
+<tr><td><span data-p="P16">P16</span></td><td class="n neg">-25,000</td><td class="r">4位</td><td class="n neg">−70.0</td></tr>
+<tr><td><span data-p="P4">P4</span></td><td class="n">31,600</td><td class="r">2位</td><td class="n">+6.6</td></tr>
+</tbody></table></div>
+<div class="small">2卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P2">P2</span></td><td class="n">4,400</td><td class="r">3位</td><td class="n neg">−30.6</td></tr>
+<tr><td><span data-p="P7">P7</span></td><td class="n">73,100</td><td class="r">1位</td><td class="n">+78.1</td></tr>
+<tr><td><span data-p="P6">P6</span></td><td class="n">36,000</td><td class="r">2位</td><td class="n">+11.0</td></tr>
+<tr><td><span data-p="P19">P19</span></td><td class="n neg">-13,500</td><td class="r">4位</td><td class="n neg">−58.5</td></tr>
+</tbody></table></div>
+<div class="small">3卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P17">P17</span></td><td class="n">15,300</td><td class="r">4位</td><td class="n neg">−29.7</td></tr>
+<tr><td><span data-p="P9">P9</span></td><td class="n">22,000</td><td class="r">2位</td><td class="n neg">−3.0</td></tr>
+<tr><td><span data-p="P3">P3</span></td><td class="n">16,800</td><td class="r">3位</td><td class="n neg">−18.2</td></tr>
+<tr><td><span data-p="P18">P18</span></td><td class="n">45,900</td><td class="r">1位</td><td class="n">+50.9</td></tr>
+</tbody></table></div>
+<div class="small">4卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P5">P5</span></td><td class="n">3,600</td><td class="r">3位</td><td class="n neg">−31.4</td></tr>
+<tr><td><span data-p="P10">P10</span></td><td class="n">41,700</td><td class="r">2位</td><td class="n">+16.7</td></tr>
+<tr><td><span data-p="P1">P1</span></td><td class="n">55,100</td><td class="r">1位</td><td class="n">+60.1</td></tr>
+<tr><td><span data-p="P15">P15</span></td><td class="n neg">-400</td><td class="r">4位</td><td class="n neg">−45.4</td></tr>
+</tbody></table></div>
+<div class="small">5卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P11">P11</span></td><td class="n">29,600</td><td class="r">2位</td><td class="n">+4.6</td></tr>
+<tr><td><span data-p="P14">P14</span></td><td class="n">16,400</td><td class="r">3位</td><td class="n neg">−18.6</td></tr>
+<tr><td><span data-p="P20">P20</span></td><td class="n">14,100</td><td class="r">4位</td><td class="n neg">−30.9</td></tr>
+<tr><td><span data-p="P13">P13</span></td><td class="n">39,900</td><td class="r">1位</td><td class="n">+44.9</td></tr>
+</tbody></table></div>
+<h3>予選 5半荘目</h3>
+<div class="small">1卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P3">P3</span></td><td class="n">27,400</td><td class="r">3位</td><td class="n neg">−7.6</td></tr>
+<tr><td><span data-p="P13">P13</span></td><td class="n">35,700</td><td class="r">2位</td><td class="n">+10.7</td></tr>
+<tr><td><span data-p="P2">P2</span></td><td class="n">46,400</td><td class="r">1位</td><td class="n">+51.4</td></tr>
+<tr><td><span data-p="P15">P15</span></td><td class="n neg">-9,500</td><td class="r">4位</td><td class="n neg">−54.5</td></tr>
+</tbody></table></div>
+<div class="small">2卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P18">P18</span></td><td class="n">52,500</td><td class="r">1位</td><td class="n">+57.5</td></tr>
+<tr><td><span data-p="P4">P4</span></td><td class="n neg">-200</td><td class="r">4位</td><td class="n neg">−45.2</td></tr>
+<tr><td><span data-p="P10">P10</span></td><td class="n">33,200</td><td class="r">2位</td><td class="n">+8.2</td></tr>
+<tr><td><span data-p="P14">P14</span></td><td class="n">14,500</td><td class="r">3位</td><td class="n neg">−20.5</td></tr>
+</tbody></table></div>
+<div class="small">3卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P20">P20</span></td><td class="n">37,500</td><td class="r">1位</td><td class="n">+42.5</td></tr>
+<tr><td><span data-p="P16">P16</span></td><td class="n neg">-3,800</td><td class="r">4位</td><td class="n neg">−48.8</td></tr>
+<tr><td><span data-p="P6">P6</span></td><td class="n">32,800</td><td class="r">3位</td><td class="n neg">−2.2</td></tr>
+<tr><td><span data-p="P1">P1</span></td><td class="n">33,500</td><td class="r">2位</td><td class="n">+8.5</td></tr>
+</tbody></table></div>
+<div class="small">4卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P7">P7</span></td><td class="n">21,500</td><td class="r">3位</td><td class="n neg">−13.5</td></tr>
+<tr><td><span data-p="P8">P8</span></td><td class="n">29,600</td><td class="r">1位</td><td class="n">+34.6</td></tr>
+<tr><td><span data-p="P11">P11</span></td><td class="n">28,500</td><td class="r">2位</td><td class="n">+3.5</td></tr>
+<tr><td><span data-p="P9">P9</span></td><td class="n">20,400</td><td class="r">4位</td><td class="n neg">−24.6</td></tr>
+</tbody></table></div>
+<div class="small">5卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P19">P19</span></td><td class="n">47,800</td><td class="r">1位</td><td class="n">+52.8</td></tr>
+<tr><td><span data-p="P12">P12</span></td><td class="n">26,800</td><td class="r">2位</td><td class="n">+1.8</td></tr>
+<tr><td><span data-p="P5">P5</span></td><td class="n">2,300</td><td class="r">4位</td><td class="n neg">−42.7</td></tr>
+<tr><td><span data-p="P17">P17</span></td><td class="n">23,100</td><td class="r">3位</td><td class="n neg">−11.9</td></tr>
+</tbody></table></div>
+<h3>予選 6半荘目</h3>
+<div class="small">1卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P6">P6</span></td><td class="n">7,000</td><td class="r">4位</td><td class="n neg">−38.0</td></tr>
+<tr><td><span data-p="P11">P11</span></td><td class="n">12,900</td><td class="r">3位</td><td class="n neg">−22.1</td></tr>
+<tr><td><span data-p="P17">P17</span></td><td class="n">54,100</td><td class="r">1位</td><td class="n">+59.1</td></tr>
+<tr><td><span data-p="P10">P10</span></td><td class="n">26,000</td><td class="r">2位</td><td class="n">+1.0</td></tr>
+</tbody></table></div>
+<div class="small">2卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P15">P15</span></td><td class="n">18,100</td><td class="r">2位</td><td class="n neg">−6.9</td></tr>
+<tr><td><span data-p="P9">P9</span></td><td class="n neg">-3,500</td><td class="r">3位</td><td class="n neg">−38.5</td></tr>
+<tr><td><span data-p="P20">P20</span></td><td class="n neg">-4,300</td><td class="r">4位</td><td class="n neg">−49.3</td></tr>
+<tr><td><span data-p="P12">P12</span></td><td class="n">89,700</td><td class="r">1位</td><td class="n">+94.7</td></tr>
+</tbody></table></div>
+<div class="small">3卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P14">P14</span></td><td class="n">20,200</td><td class="r">3位</td><td class="n neg">−14.8</td></tr>
+<tr><td><span data-p="P2">P2</span></td><td class="n">25,700</td><td class="r">2位</td><td class="n">+0.7</td></tr>
+<tr><td><span data-p="P8">P8</span></td><td class="n">12,700</td><td class="r">4位</td><td class="n neg">−32.3</td></tr>
+<tr><td><span data-p="P5">P5</span></td><td class="n">41,400</td><td class="r">1位</td><td class="n">+46.4</td></tr>
+</tbody></table></div>
+<div class="small">4卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P13">P13</span></td><td class="n">32,100</td><td class="r">1位</td><td class="n">+37.1</td></tr>
+<tr><td><span data-p="P18">P18</span></td><td class="n">15,800</td><td class="r">4位</td><td class="n neg">−29.2</td></tr>
+<tr><td><span data-p="P19">P19</span></td><td class="n">28,300</td><td class="r">2位</td><td class="n">+3.3</td></tr>
+<tr><td><span data-p="P16">P16</span></td><td class="n">23,800</td><td class="r">3位</td><td class="n neg">−11.2</td></tr>
+</tbody></table></div>
+<div class="small">5卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P4">P4</span></td><td class="n">30,600</td><td class="r">2位</td><td class="n">+5.6</td></tr>
+<tr><td><span data-p="P1">P1</span></td><td class="n">1,500</td><td class="r">4位</td><td class="n neg">−43.5</td></tr>
+<tr><td><span data-p="P7">P7</span></td><td class="n">13,800</td><td class="r">3位</td><td class="n neg">−21.2</td></tr>
+<tr><td><span data-p="P3">P3</span></td><td class="n">54,100</td><td class="r">1位</td><td class="n">+59.1</td></tr>
+</tbody></table></div>
+<h3>決勝 1半荘目・順位決定戦</h3>
+<div class="small">決勝卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P8">P8</span></td><td class="n">25,600</td><td class="r">3位</td><td class="n neg">−9.4</td></tr>
+<tr><td><span data-p="P13">P13</span></td><td class="n">36,600</td><td class="r">1位</td><td class="n">+41.6</td></tr>
+<tr><td><span data-p="P10">P10</span></td><td class="n">28,100</td><td class="r">2位</td><td class="n">+3.1</td></tr>
+<tr><td><span data-p="P18">P18</span></td><td class="n">9,700</td><td class="r">4位</td><td class="n neg">−35.3</td></tr>
+</tbody></table></div>
+<div class="small">順位決定戦 5〜8位</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P3">P3</span></td><td class="n">14,000</td><td class="r">4位</td><td class="n neg">−31.0</td></tr>
+<tr><td><span data-p="P12">P12</span></td><td class="n">45,200</td><td class="r">1位</td><td class="n">+50.2</td></tr>
+<tr><td><span data-p="P6">P6</span></td><td class="n">24,600</td><td class="r">2位</td><td class="n neg">−0.4</td></tr>
+<tr><td><span data-p="P7">P7</span></td><td class="n">16,200</td><td class="r">3位</td><td class="n neg">−18.8</td></tr>
+</tbody></table></div>
+<div class="small">順位決定戦 9〜12位</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P5">P5</span></td><td class="n">28,800</td><td class="r">2位</td><td class="n">+3.8</td></tr>
+<tr><td><span data-p="P17">P17</span></td><td class="n">63,500</td><td class="r">1位</td><td class="n">+68.5</td></tr>
+<tr><td><span data-p="P19">P19</span></td><td class="n">25,300</td><td class="r">3位</td><td class="n neg">−9.7</td></tr>
+<tr><td><span data-p="P1">P1</span></td><td class="n neg">-17,600</td><td class="r">4位</td><td class="n neg">−62.6</td></tr>
+</tbody></table></div>
+<div class="small">順位決定戦 13〜16位</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P2">P2</span></td><td class="n">33,000</td><td class="r">2位</td><td class="n">+8.0</td></tr>
+<tr><td><span data-p="P4">P4</span></td><td class="n">20,100</td><td class="r">3位</td><td class="n neg">−14.9</td></tr>
+<tr><td><span data-p="P15">P15</span></td><td class="n">42,800</td><td class="r">1位</td><td class="n">+47.8</td></tr>
+<tr><td><span data-p="P11">P11</span></td><td class="n">4,100</td><td class="r">4位</td><td class="n neg">−40.9</td></tr>
+</tbody></table></div>
+<div class="small">順位決定戦 17〜20位</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P20">P20</span></td><td class="n neg">-21,300</td><td class="r">4位</td><td class="n neg">−66.3</td></tr>
+<tr><td><span data-p="P9">P9</span></td><td class="n">20,900</td><td class="r">3位</td><td class="n neg">−14.1</td></tr>
+<tr><td><span data-p="P14">P14</span></td><td class="n">49,100</td><td class="r">2位</td><td class="n">+24.1</td></tr>
+<tr><td><span data-p="P16">P16</span></td><td class="n">51,300</td><td class="r">1位</td><td class="n">+56.3</td></tr>
+</tbody></table></div>
+<h3>決勝 2半荘目</h3>
+<div class="small">決勝卓</div><div class="tw" style="margin-bottom: 8px;"><table class="tres"><thead><tr><th>名前</th><th class="n">点棒</th><th class="r">順位</th><th class="n">pt</th></tr>
+</thead><tbody><tr><td><span data-p="P8">P8</span></td><td class="n">42,200</td><td class="r">1位</td><td class="n">+47.2</td></tr>
+<tr><td><span data-p="P13">P13</span></td><td class="n">14,600</td><td class="r">4位</td><td class="n neg">−30.4</td></tr>
+<tr><td><span data-p="P10">P10</span></td><td class="n">20,000</td><td class="r">3位</td><td class="n neg">−15.0</td></tr>
+<tr><td><span data-p="P18">P18</span></td><td class="n">23,200</td><td class="r">2位</td><td class="n neg">−1.8</td></tr>
+</tbody></table></div>
+</div></details>
+</div>
+
+<script>
+// 名前は普段の回の受け口の名簿（roster）から出す。読めないときは P番号のまま。
+// 読めた名前はこの端末に覚え、次に開いたときは受け口を待たずに出す。受け口を読めなかったときは、覚えた名前のまま。
+// 名前はファイルに置かない決まりのまま（覚えるのは見た人の端末の中だけ）
+const API = 'https://script.google.com/macros/s/AKfycbzxCQFEJTYpjSEUdVEb5AdZyCeMWLagpyvnV7CuKXsHYbnAu34PV7PEQSKqoauxAzsC/exec?kai=halu-2026-12-19';
+const KEY = 'halu:roster:yonma21';
+const putNames = R => document.querySelectorAll('[data-p]').forEach(el => { const v = R[el.dataset.p]; el.textContent = typeof v === 'string' && v ? v : el.dataset.p; });
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') putNames(s); } catch (e) {}
+fetch(API + '&t=' + Date.now(), { cache: 'no-store' })
+  .then(r => r.json())
+  .then(j => { const R = j && j.ok && j.data && j.data.roster; if (!R || typeof R !== 'object') return; putNames(R); try { localStorage.setItem(KEY, JSON.stringify(R)); } catch (e) {} })
+  .catch(() => {});
+// 「↑」は、下へ行ったときだけ出す（一番上では本文に重ねない）
+addEventListener('scroll', () => { const b = document.querySelector('.top'); if (b) b.classList.toggle('on', scrollY > innerHeight / 2); }, { passive: true });
+</script>
+<a class="top" href="#" title="上へ">↑</a>
+</body>
+</html>

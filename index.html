@@ -11,8 +11,10 @@
      1大会＝1行（日付・正式名・優勝者・結果詳細へのリンク）。日付の新しい順で、年ごとに見出しを置く。大会が終わったら、その年の見出しの下の一番上に1行足す。
      優勝者はファイルに P番号だけ置き、名前はその大会の受け口の名簿から読む（data-api。第20回は halu-cup の受け口、普段の回は mahjong の kai の受け口に ?kai=<回>） -->
 <!-- 2026-11-16 に、LINE などに貼ったときの題名と説明（og:title・og:description）を足した（主催）。og が無いと LINE は <title> と本文の文字を出す（LINE Developers の FAQ）。大会を足したら og:description にもその大会を足す -->
+<!-- 2026-12-20 に、次の大会の予定を一番上に置いた（主催「次の大会は2027年1月16日…4麻大会22回大会だということを予定として入れておいて」）。予定の行は結果詳細のボタンと優勝者の代わりに「開催予定」。
+     大会が終わって結果のページを作ったら、予定の行を消し、その年の見出しの下の一番上に結果の行を足す。次の大会が決まったら、また予定の行を置く -->
 <meta property="og:title" content="Halu杯 過去成績">
-<meta property="og:description" content="第5回 三麻Halu杯と第20回 四麻Halu杯の結果">
+<meta property="og:description" content="第20回・第21回 四麻Halu杯と第5回 三麻Halu杯の結果。次は第22回 四麻Halu杯（2027年1月16日）">
 <style>
 :root{--bg:#f7f7f5;--fg:#1c1c1c;--muted:#4f4f4f;--line:#d6d6d2;--accent:#7a1a1a;--card:#ffffff;--focus:#1a56db}
 *{box-sizing:border-box}
@@ -32,6 +34,9 @@ h2{font-size:1rem;margin:18px 0 6px;padding-left:10px;border-left:5px solid var(
 .item .w{grid-area:w;overflow-wrap:anywhere}
 .item .go{grid-area:go;padding:8px 14px;border:2px solid var(--accent);border-radius:999px;text-decoration:none;font-weight:700;font-size:.95rem;line-height:1.4;white-space:nowrap}
 @media (min-width:640px){.item{grid-template-columns:5.5em minmax(0,1fr) minmax(0,12em) auto;grid-template-areas:"d t w go"}.item .d{color:var(--fg);font-size:1rem}}
+/* 次の大会の予定の行。枠を点線にし、優勝者の場所に「開催予定」 */
+.item.plan{border:2px dashed var(--accent)}
+.item.plan .w{color:var(--accent);font-weight:700}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 </style>
 </head>
@@ -39,11 +44,26 @@ h2{font-size:1rem;margin:18px 0 6px;padding-left:10px;border-left:5px solid var(
 <div class="wrap">
   <header>
     <h1>Halu杯 過去成績</h1>
-    <div class="sub">新しい大会から順に並べています。</div>
+    <div class="sub">次の大会の予定と、これまでの大会の結果です。新しい順に並べています。</div>
   </header>
+
+<h2>2027年</h2>
+<ul class="list">
+<li class="item plan">
+  <time class="d" datetime="2027-01-16">1月16日</time>
+  <span class="t">第22回 四麻Halu杯</span>
+  <span class="w">開催予定</span>
+</li>
+</ul>
 
 <h2>2026年</h2>
 <ul class="list">
+<li class="item">
+  <time class="d" datetime="2026-12-19">12月19日</time>
+  <span class="t">第21回 四麻Halu杯</span>
+  <span class="w">優勝者 <b data-w="halu-2026-12-19" data-p="P8" data-api="https://script.google.com/macros/s/AKfycbzxCQFEJTYpjSEUdVEb5AdZyCeMWLagpyvnV7CuKXsHYbnAu34PV7PEQSKqoauxAzsC/exec?kai=halu-2026-12-19">P8</b></span>
+  <a class="go" href="yonma21/" aria-label="第21回 四麻Halu杯の結果詳細">結果詳細</a>
+</li>
 <li class="item">
   <time class="d" datetime="2026-11-14">11月14日</time>
   <span class="t">第5回 三麻Halu杯</span>
