@@ -9,6 +9,7 @@
 <!-- 2026-12-20 に、第21回 四麻Halu杯（2026-12-19・普段の回のキット）の結果を固定の表にした（主催「これまでの大会結果のページに差し替えて」）。もとは mahjong の kai/ のトップで、
      受け口の点数から計算して出している。次の回をそこで開くと見えなくなるため、キットのトップ（kai/index.html 1139fe8）が描いた結果の欄を、名前を番号にしてそのまま写した（公開中のページと同じ）。
      名前だけ普段の回の受け口の名簿から読む（?kai=halu-2026-12-19。受け口でその回を消すと P番号になる） -->
+<!-- 2026-12-20 に、見出しの下とページの一番下に「結果」「個人成績」の切り替えを足した（主催「過去の結果に個人成績がない。21回に作ったやつ」）。個人成績は kojin/ -->
 <meta property="og:title" content="第21回 四麻Halu杯 結果">
 <meta property="og:description" content="2026年12月19日（土）・麻雀ZOO 博多店。優勝・最終順位・トータルの順位・予選の成績・卓ごとの結果">
 <style>
@@ -23,6 +24,11 @@ header h1{font-size:1.3rem;margin:0}
 header .sub{color:var(--muted);font-size:.9rem}
 /* 過去成績（トップ）へ戻るボタン。見出しの上に置く */
 .back{display:inline-block;margin:0 0 6px;padding:8px 14px;border:2px solid var(--accent);border-radius:999px;text-decoration:none;font-weight:700;font-size:.95rem;line-height:1.4}
+/* 結果と個人成績の切り替え（普段の回のキットの .pnav と同じ形） */
+.pnav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+@media (max-width:359px){.pnav{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr))}}
+.pnav a{flex:1 1 auto;text-align:center;padding:10px 4px;white-space:nowrap;font-size:.9rem;border:2px solid var(--accent);border-radius:999px;text-decoration:none;font-weight:700;color:var(--accent);background:var(--card)}
+.pnav a[aria-current=page]{background:var(--accent);color:var(--accent-fg)}
 h3{font-size:1.02rem;margin:18px 0 6px;border-left:5px solid var(--accent);padding-left:10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:10px 0}
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
@@ -81,6 +87,7 @@ table.tres .n{width:5.2em;text-align:right}
     <h1>第21回 四麻Halu杯 結果</h1>
     <div class="sub">2026年12月19日（土）・麻雀ZOO 博多店<br>4麻・予選6半荘・決勝2半荘</div>
   </header>
+  <nav class="pnav" aria-label="ページ切り替え"><a href="./" aria-current="page">結果</a><a href="kojin/">個人成績</a></nav>
 
 <div class="card result">
 <div class="lab">結果（確定）</div><div class="win">🏆 優勝　<span data-p="P8">P8</span></div><div class="small">決勝2半荘の合計 +37.8</div>
@@ -392,6 +399,8 @@ table.tres .n{width:5.2em;text-align:right}
 <tr><td><span data-p="P18">P18</span></td><td class="n">23,200</td><td class="r">2位</td><td class="n neg">−1.8</td></tr>
 </tbody></table></div>
 </div></details>
+
+  <nav class="pnav" aria-label="ページ切り替え"><a href="./" aria-current="page">結果</a><a href="kojin/">個人成績</a></nav>
 </div>
 
 <script>
