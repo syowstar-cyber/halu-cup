@@ -25,6 +25,8 @@ a{color:var(--accent)}
 header{border-bottom:3px solid var(--accent);margin-bottom:14px;padding-bottom:8px}
 header h1{font-size:1.3rem;margin:0}
 header .sub{color:var(--muted);font-size:.9rem}
+/* ロゴ（logo.png。2026-12-25 主催）。画像は表示の3倍で作る。同じ物が mahjong の kai/g/halu/logo.png にもある（直すときは両方） */
+header .logo{display:block;width:auto;max-width:100%;object-fit:contain;object-position:left;margin:2px 0 6px}
 h2{font-size:1rem;margin:18px 0 6px;padding-left:10px;border-left:5px solid var(--accent)}
 .list{list-style:none;margin:0;padding:0}
 /* 1大会＝1つの箱。狭い画面は「日付／大会／優勝者と結果詳細」の3段、広い画面（640px以上）は1行 */
@@ -43,6 +45,7 @@ h2{font-size:1rem;margin:18px 0 6px;padding-left:10px;border-left:5px solid var(
 <body>
 <div class="wrap">
   <header>
+    <img class="logo" src="logo.png" width="228" height="50" alt="" onerror="this.remove()">
     <h1>Halu杯 過去成績</h1>
     <div class="sub">次の大会の予定と、これまでの大会の結果です。新しい順に並べています。</div>
   </header>
