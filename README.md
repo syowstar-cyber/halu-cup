@@ -1,5 +1,7 @@
 # halu-cup
 
+このリポはオープンソースではありません。利用条件は LICENSE を見てください。
+
 麻雀大会「Halu杯」の記念大会（店の貸し切り・ゲストあり）のリポ。
 いま公開しているのは、Halu杯の過去成績のページ（トップ）と、大会ごとの結果のページと個人成績のページ（第21回・第20回・第5回 三麻）。
 トップは https://syowstar-cyber.github.io/halu-cup/ 、第20回の結果は https://syowstar-cyber.github.io/halu-cup/yonma20/ 。

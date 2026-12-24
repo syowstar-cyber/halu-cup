@@ -3,6 +3,7 @@
 # .nojekyll を置くと Jekyll が動かず、この設定が読まれない。
 exclude:
   - README.md
+  - LICENSE
   - docs
   - gas
   - tools   # いまは無い。次の記念大会で 1857c3a から戻す道具
